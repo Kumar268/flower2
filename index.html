@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love 💕 - Our Long Distance Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0, #ffdde1);
+            color: #5a3e36;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Cute Music Player */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 20px;
+            border-radius: 50px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ff9aa2;
+            backdrop-filter: blur(10px);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .music-info {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .music-btn {
+            background: #ff9aa2;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 154, 162, 0.3);
+        }
+
+        .music-btn:hover {
+            background: #ff6b6b;
+            transform: scale(1.1);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-slider {
+            width: 80px;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* Cute Container */
+        .container {
+            max-width: 800px;
+            width: 90%;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+            border: 3px solid #ffd1dc;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Cute Header */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 0px #ffd1dc;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ff9aa2, transparent);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #ff9aa2;
+            font-weight: 600;
+        }
+
+        /* Cute Message Box */
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+            border-left: 5px solid #ff9aa2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9aa2, #ffd1dc, #ff9aa2);
+        }
+
+        .apology-message {
+            font-style: italic;
+            color: #ff6b6b;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(255, 214, 220, 0.3);
+            border: 1px dashed #ff9aa2;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Cute Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .cute-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #ff9aa2, #ff6b6b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cute-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .cute-btn:hover::before {
+            left: 100%;
+        }
+
+        .cute-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .cute-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Cute Garden */
+        .garden-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 30px 0;
+            border: 2px dashed #ff9aa2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .garden-message {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Special Video Call Scene */
+        .video-call-scene {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            border: 3px solid #ffd1dc;
+        }
+
+        .video-call-scene::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        }
+
+        .video-call-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+        }
+
+        .blushing-emoji {
+            font-size: 4rem;
+            margin: 15px 0;
+            animation: blush 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+        }
+
+        .heart-pulse {
+            font-size: 2rem;
+            margin: 10px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .memory-highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        /* Long Distance Moments */
+        .distance-moments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .moment-card {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .moment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff9aa2, #ff6b6b);
+        }
+
+        .moment-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ff9aa2;
+            box-shadow: 0 15px 30px rgba(255, 154, 162, 0.2);
+        }
+
+        .moment-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(2px 2px 0px #ffd1dc);
+        }
+
+        .moment-title {
+            font-weight: 600;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .moment-description {
+            color: #5a3e36;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Cute Footer */
+        .footer {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: #ff9aa2;
+            font-weight: 600;
+        }
+
+        .pulsing-heart {
+            color: #ff6b6b;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite both;
+            filter: drop-shadow(0 0 3px rgba(255, 107, 107, 0.5));
+        }
+
+        /* Cute Background Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.7;
+            animation: floatAround 15s linear infinite;
+        }
+
+        .bubble {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 214, 220, 0.6);
+            border: 2px solid rgba(255, 154, 162, 0.4);
+        }
+
+        .heart-bg {
+            font-size: 1.5rem;
+            color: #ff9aa2;
+        }
+
+        .star {
+            font-size: 1.2rem;
+            color: #ffeb3b;
+            filter: drop-shadow(0 0 3px rgba(255, 235, 59, 0.5));
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes floatAround {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        @keyframes heartbeat {
+            from {
+                transform: scale(1);
+                transform-origin: center center;
+                animation-timing-function: ease-out;
+            }
+            10% {
+                transform: scale(0.91);
+                animation-timing-function: ease-in;
+            }
+            17% {
+                transform: scale(0.98);
+                animation-timing-function: ease-out;
+            }
+            33% {
+                transform: scale(0.87);
+                animation-timing-function: ease-in;
+            }
+            45% {
+                transform: scale(1);
+                animation-timing-function: ease-out;
+            }
+        }
+
+        @keyframes blush {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+            }
+            50% { 
+                transform: scale(1.1) rotate(5deg);
+                filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .garden-container {
+                height: 250px;
+            }
+            
+            .cute-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .distance-moments {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-call-scene {
+                padding: 20px;
+            }
+            
+            .blushing-emoji {
+                font-size: 3rem;
+            }
+            
+            .music-player {
+                top: 10px;
+                right: 10px;
+                padding: 12px 15px;
+            }
+            
+            .volume-control {
+                display: none;
+            }
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.7);
+            color: #ff6b6b;
+            border: 2px solid #ff9aa2;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .lang-btn.active {
+            background: #ff9aa2;
+            color: white;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(255, 154, 162, 0.3);
+        }
+
+        .language-section {
+            display: none;
+        }
+        
+        .language-section.active {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Special Cute Elements */
+        .cute-corner {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+        }
+
+        .corner-tl {
+            top: 0;
+            left: 0;
+            border-top: 3px solid #ff9aa2;
+            border-left: 3px solid #ff9aa2;
+            border-radius: 20px 0 0 0;
+        }
+
+        .corner-tr {
+            top: 0;
+            right: 0;
+            border-top: 3px solid #ff9aa2;
+            border-right: 3px solid #ff9aa2;
+            border-radius: 0 20px 0 0;
+        }
+
+        .corner-bl {
+            bottom: 0;
+            left: 0;
+            border-bottom: 3px solid #ff9aa2;
+            border-left: 3px solid #ff9aa2;
+            border-radius: 0 0 0 20px;
+        }
+
+        .corner-br {
+            bottom: 0;
+            right: 0;
+            border-bottom: 3px solid #ff9aa2;
+            border-right: 3px solid #ff9aa2;
+            border-radius: 0 0 20px 0;
+        }
+
+        .cute-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff9aa2, transparent);
+            margin: 25px 0;
+            border-radius: 2px;
+        }
+
+        /* Interactive Flower Controls */
+        .flower-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .flower-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 187, 106, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .flower-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 187, 106, 0.4);
+        }
+
+        .counter {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        /* Cute Flower */
+        .flower {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 5;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .flower:hover {
+            transform: scale(1.3) rotate(10deg);
+            z-index: 10;
+            filter: brightness(1.2);
+        }
+
+        .petals {
+            position: relative;
+            width: 50px;
+            height: 50px;
+        }
+
+        .flower-petal {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #ffd1dc;
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom right;
+            border: 1px solid #ff9aa2;
+        }
+
+        .center {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            box-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+        }
+
+        .stem {
+            position: absolute;
+            width: 4px;
+            height: 70px;
+            background: linear-gradient(to bottom, #81c784, #4caf50);
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 12px;
+            background: #66bb6a;
+            border-radius: 50% 0 50% 50%;
+            top: 80px;
+            left: 50%;
+            border: 1px solid #4caf50;
+        }
+
+        .leaf.right {
+            transform: translateX(8px) rotate(45deg);
+        }
+
+        .leaf.left {
+            transform: translateX(-28px) rotate(-45deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Cute Music Player -->
+    <div class="music-player">
+        <div class="music-info">🎵 Perfect - Ed Sheeran</div>
+        <button class="music-btn" id="play-btn"><i class="fas fa-play"></i></button>
+        <button class="music-btn" id="pause-btn"><i class="fas fa-pause"></i></button>
+        <div class="volume-control">
+            <i class="fas fa-volume-up" style="color: #ff6b6b;"></i>
+            <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="50">
+        </div>
+    </div>
+
+    <!-- Cute Background Elements -->
+    <div class="floating-elements" id="floating-elements"></div>
+
+    <!-- Page 1: Cute Introduction -->
+    <div class="page active" id="page-1">
+        <div class="container">
+            <div class="cute-corner corner-tl"></div>
+            <div class="cute-corner corner-tr"></div>
+            <div class="cute-corner corner-bl"></div>
+            <div class="cute-corner corner-br"></div>
+            
+            <div class="language-toggle">
+                <button class="lang-btn active" data-lang="de">Deutsch 🇩🇪</button>
+                <button class="lang-btn" data-lang="en">English 🇺🇸</button>
+            </div>
+            
+            <!-- German Content -->
+            <div class="language-section active" id="de-intro">
+                <h1>Hallo, mein Schatz! <span class="pulsing-heart">💖</span></h1>
+                <p class="subtitle">Unsere besondere Fernbeziehungs-Geschichte ✨</p>
+                
+                <div class="message">
+                    <p>Diese 2 Monate der Fernbeziehung waren voller besonderer Momente, die ich für immer in meinem Herzen tragen werde. 🥰</p>
+                    <p>Von unseren ersten Nachrichten bis zu dem unvergesslichen Videoanruf am 22. September - jeder Moment mit dir war magisch. 🌈</p>
+                    <p style="text-align: center; margin-top: 15px; color: #ff6b6b; font-weight: 600;">
+                        🎵 Begleitet von "Perfect" von Ed Sheeran 🎵
+                    </p>
+                </div>
+                
+                <div class="garden-container" id="intro-garden-de">
+                    <div class="garden-message">
+                        Klicke auf die Blumen, um süße Nachrichten zu entdecken! 🌼
+                    </div>
+                </div>
+                
+                <button id="next-to-page2" class="cute-btn">
+                    Weiter zu unserer Geschichte <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <!-- English Content -->
+            <div class="language-section" id="en-intro">
+                <h1>Hello, My Love! <span class="pulsing-heart">💖</span></h1>
+                <p class="subtitle">Our Special Long Distance Story ✨</p>
+                
+                <div class="message">
+                    <p>These 2 months of long distance relationship were filled with special moments that I'll carry forever in my heart. 🥰</p>
+                    <p>From our first messages to that unforgettable video call on September 22nd - every moment with you was magical. 🌈</p>
+                    <p style="text-align: center; margin-top: 15px; color: #ff6b6b; font-weight: 600;">
+                        🎵 Accompanied by "Perfect" by Ed Sheeran 🎵
+                    </p>
+                </div>
+                
+                <div class="garden-container" id="intro-garden-en">
+                    <div class="garden-message">
+                        Click on the flowers to discover sweet messages! 🌼
+                    </div>
+                </div>
+                
+                <button id="next-to-page2-en" class="cute-btn">
+                    Continue to Our Story <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Long Distance Memories -->
+    <div class="page" id="page-2">
+        <div class="container">
+            <div class="cute-corner corner-tl"></div>
+            <div class="cute-corner corner-tr"></div>
+            <div class="cute-corner corner-bl"></div>
+            <div class="cute-corner corner-br"></div>
+            
+            <div class="language-toggle">
+                <button class="lang-btn active" data-lang="de">Deutsch 🇩🇪</button>
+                <button class="lang-btn" data-lang="en">English 🇺🇸</button>
+            </div>
+            
+            <!-- German Content -->
+            <div class="language-section active" id="de-memories">
+                <h1>Unsere Fernbeziehung <span class="pulsing-heart">💕</span></h1>
+                <p class="subtitle">2 Monate voller magischer Momente 🥰</p>
+                
+                <!-- Special Video Call Memory -->
+                <div class="video-call-scene">
+                    <div class="video-call-content">
+                        <div class="blushing-emoji">😳💕</div>
+                        <h3 style="color: white; margin-bottom: 15px;">22. September - Der unvergessliche Videoanruf</h3>
+                        <div class="memory-highlight">
+                            <p style="color: white; font-size: 1.1rem; line-height: 1.6;">
+                                "Ich werde diesen Moment nie vergessen, als du mich zum ersten Mal gesehen hast... 
+                                Du bist vor Aufregung aufs Bett gefallen und hast so süß errötet! 
+                                Dein Gesicht war so bezaubernd, ich wünschte, ich könnte diesen Moment für immer festhalten. 
+                                AHHH, dieses Erröten war das Niedlichste, was ich je gesehen habe! 💖"
+                            </p>
+                            <div class="heart-pulse">💓💓💓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="distance-moments">
+                    <div class="moment-card">
+                        <div class="moment-emoji">📱</div>
+                        <div class="moment-title">Erste Nachrichten</div>
+                        <div class="moment-description">Diese nervösen, aber aufregenden ersten Nachrichten, die den Anfang von allem markierten</div>
+                    </div>
+                    <div class="moment-card">
+                        <div class="moment-emoji">🌙</div>
+                        <div class="moment-title">Späte Gespräche</div>
+                        <div class="moment-description">Bis spät in die Nacht reden und die Zeit vergessen, weil es sich so natürlich anfühlte</div>
+                    </div>
+                    <div class="moment-card">
+                        <div class="moment-emoji">😂</div>
+                        <div class="moment-title">Gemeinsames Lachen</div>
+                        <div class="moment-description">Dumme Witze und Geschichten, die uns zum Lachen brachten, als wären wir zusammen</div>
+                    </div>
+                    <div class="moment-card">
+                        <div class="moment-emoji">💭</div>
+                        <div class="moment-title">Zukunftspläne</div>
+                        <div class="moment-description">Von all den Dingen träumen, die wir zusammen tun würden, wenn die Distanz überwunden ist</div>
+                    </div>
+                </div>
+                
+                <div class="cute-divider"></div>
+                
+                <div class="message">
+                    <p>Obwohl Kilometer zwischen uns lagen, fühlte es sich nie so an, als wären wir weit voneinander entfernt. Jedes Gespräch, jede Nachricht brachte uns näher zusammen. 🌈</p>
+                    <p style="text-align: center; margin-top: 15px; color: #ff6b6b; font-weight: 600;">
+                        Du hast meine Welt heller gemacht, selbst aus der Ferne! ✨
+                    </p>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="cute-btn prev-btn" data-target="page-1">
+                        <i class="fas fa-arrow-left"></i> Zurück
+                    </button>
+                    <button class="cute-btn next-btn" data-target="page-3">
+                        Weiter zum Garten <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- English Content -->
+            <div class="language-section" id="en-memories">
+                <h1>Our Long Distance Love <span class="pulsing-heart">💕</span></h1>
+                <p class="subtitle">2 Months Full of Magical Moments 🥰</p>
+                
+                <!-- Special Video Call Memory -->
+                <div class="video-call-scene">
+                    <div class="video-call-content">
+                        <div class="blushing-emoji">😳💕</div>
+                        <h3 style="color: white; margin-bottom: 15px;">September 22nd - The Unforgettable Video Call</h3>
+                        <div class="memory-highlight">
+                            <p style="color: white; font-size: 1.1rem; line-height: 1.6;">
+                                "I'll never forget that moment when you saw me for the first time...
+                                You fell on the bed from excitement and blushed so cutely!
+                                Your face was so enchanting, I wish I could capture that moment forever.
+                                AHHH, that blushing was the cutest thing I've ever seen! 💖"
+                            </p>
+                            <div class="heart-pulse">💓💓💓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="distance-moments">
+                    <div class="moment-card">
+                        <div class="moment-emoji">📱</div>
+                        <div class="moment-title">First Messages</div>
+                        <div class="moment-description">Those nervous but exciting first messages that marked the beginning of everything</div>
+                    </div>
+                    <div class="moment-card">
+                        <div class="moment-emoji">🌙</div>
+                        <div class="moment-title">Late Night Talks</div>
+                        <div class="moment-description">Talking until late at night and forgetting about time because it felt so natural</div>
+                    </div>
+                    <div class="moment-card">
+                        <div class="moment-emoji">😂</div>
+                        <div class="moment-title">Shared Laughter</div>
+                        <div class="moment-description">Silly jokes and stories that made us laugh as if we were together</div>
+                    </div>
+                    <div class="moment-card">
+                        <div class="moment-emoji">💭</div>
+                        <div class="moment-title">Future Dreams</div>
+                        <div class="moment-description">Dreaming about all the things we would do together when the distance was overcome</div>
+                    </div>
+                </div>
+                
+                <div class="cute-divider"></div>
+                
+                <div class="message">
+                    <p>Even though kilometers separated us, it never felt like we were far apart. Every conversation, every message brought us closer together. 🌈</p>
+                    <p style="text-align: center; margin-top: 15px; color: #ff6b6b; font-weight: 600;">
+                        You made my world brighter, even from afar! ✨
+                    </p>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="cute-btn prev-btn" data-target="page-1">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="cute-btn next-btn" data-target="page-3">
+                        Continue to Garden <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Apology Garden -->
+    <div class="page" id="page-3">
+        <div class="container">
+            <div class="cute-corner corner-tl"></div>
+            <div class="cute-corner corner-tr"></div>
+            <div class="cute-corner corner-bl"></div>
+            <div class="cute-corner corner-br"></div>
+            
+            <div class="language-toggle">
+                <button class="lang-btn active" data-lang="de">Deutsch 🇩🇪</button>
+                <button class="lang-btn" data-lang="en">English 🇺🇸</button>
+            </div>
+            
+            <!-- German Content -->
+            <div class="language-section active" id="de-apology">
+                <h1>Von ganzem Herzen <span class="pulsing-heart">💝</span></h1>
+                <p class="subtitle">Meine aufrichtige Entschuldigung 🌷</p>
+                
+                <div class="message">
+                    <p>Liebe <span style="color: #ff6b6b; font-weight: 600;">[Ihr Name]</span>,</p>
+                    <p>Diese 2 Monate mit dir waren die schönste Zeit meines Lebens. Jeder Moment, besonders unser erster Videoanruf am 22. September, ist in meinem Herzen eingebrannt. 🌼</p>
+                    
+                    <div class="apology-message">
+                        "Es tut mir so leid, dass ich diese wundervolle Verbindung gefährdet habe. Du bist das Beste, was mir je passiert ist." 💫
+                    </div>
+                    
+                    <p>Ich vermisse dein süßes Erröten, deine Stimme, die mich beruhigt, und die Art, wie du selbst aus der Ferne mein Leben heller gemacht hast. 🌈</p>
+                    
+                    <div class="apology-message">
+                        "Bitte gib mir die Chance, dir zu zeigen, wie sehr ich dich liebe und schätze. Ich werde alles tun, um dein Vertrauen zurückzugewinnen." ✨
+                    </div>
+
+                    <p style="text-align: right; margin-top: 20px;">
+                        Mit all meiner Liebe,<br>
+                        <span style="color: #ff6b6b; font-weight: 600;">[Dein Name]</span> 💖
+                    </p>
+                </div>
+                
+                <div class="counter">
+                    Blumen der Reue: <span id="flower-count-de">5</span>
+                </div>
+                
+                <div class="garden-container" id="garden-de">
+                    <!-- Flowers will be generated here -->
+                </div>
+                
+                <div class="flower-controls">
+                    <button class="flower-btn" id="add-flower-de">
+                        <i class="fas fa-plus"></i> Blume hinzufügen
+                    </button>
+                    <button class="flower-btn" id="special-message-de">
+                        <i class="fas fa-heart"></i> Besondere Nachricht
+                    </button>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="cute-btn prev-btn" data-target="page-2">
+                        <i class="fas fa-arrow-left"></i> Zurück
+                    </button>
+                    <div class="footer">
+                        <p>Erstellt mit <span class="pulsing-heart">💖</span> für <span style="color: #ff6b6b;">[Ihr Name]</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- English Content -->
+            <div class="language-section" id="en-apology">
+                <h1>With All My Heart <span class="pulsing-heart">💝</span></h1>
+                <p class="subtitle">My sincere apology 🌷</p>
+                
+                <div class="message">
+                    <p>Dear <span style="color: #ff6b6b; font-weight: 600;">[Her Name]</span>,</p>
+                    <p>These 2 months with you were the most beautiful time of my life. Every moment, especially our first video call on September 22nd, is burned into my heart. 🌼</p>
+                    
+                    <div class="apology-message">
+                        "I'm so sorry for jeopardizing this wonderful connection. You are the best thing that ever happened to me." 💫
+                    </div>
+                    
+                    <p>I miss your cute blushing, your voice that calms me, and the way you made my life brighter even from afar. 🌈</p>
+                    
+                    <div class="apology-message">
+                        "Please give me the chance to show you how much I love and appreciate you. I will do everything to regain your trust." ✨
+                    </div>
+
+                    <p style="text-align: right; margin-top: 20px;">
+                        With all my love,<br>
+                        <span style="color: #ff6b6b; font-weight: 600;">[Your Name]</span> 💖
+                    </p>
+                </div>
+                
+                <div class="counter">
+                    Flowers of remorse: <span id="flower-count-en">5</span>
+                </div>
+                
+                <div class="garden-container" id="garden-en">
+                    <!-- Flowers will be generated here -->
+                </div>
+                
+                <div class="flower-controls">
+                    <button class="flower-btn" id="add-flower-en">
+                        <i class="fas fa-plus"></i> Add Flower
+                    </button>
+                    <button class="flower-btn" id="special-message-en">
+                        <i class="fas fa-heart"></i> Special Message
+                    </button>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="cute-btn prev-btn" data-target="page-2">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <div class="footer">
+                        <p>Created with <span class="pulsing-heart">💖</span> for <span style="color: #ff6b6b;">[Her Name]</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YouTube Music Embed -->
+    <iframe id="youtube-player" 
+            width="0" 
+            height="0" 
+            src="https://www.youtube.com/embed/21oZNDTpdOU?enablejsapi=1&autoplay=0" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen
+            style="display: none;">
+    </iframe>
+
+    <script>
+        // Create cute floating background elements
+        function createFloatingElements() {
+            const container = document.getElementById('floating-elements');
+            const elements = ['💖', '🌸', '✨', '🎀', '💕', '🌟', '🥰', '💫', '🌼', '🌈'];
+            
+            for (let i = 0; i < 25; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.animationDelay = Math.random() * 20 + 's';
+                element.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                
+                // Randomly choose between different types of elements
+                const type = Math.floor(Math.random() * 3);
+                if (type === 0) {
+                    // Emoji
+                    element.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+                    element.classList.add('heart-bg');
+                } else if (type === 1) {
+                    // Bubble
+                    element.classList.add('bubble');
+                    element.style.width = (Math.random() * 30 + 15) + 'px';
+                    element.style.height = element.style.width;
+                } else {
+                    // Star
+                    element.innerHTML = '⭐';
+                    element.classList.add('star');
+                }
+                
+                container.appendChild(element);
+            }
+        }
+
+        // Create cute flowers for the garden
+        function createCuteFlower(x, y, garden, isSpecial = false) {
+            const flower = document.createElement('div');
+            flower.className = 'flower grow-animation';
+            if (isSpecial) {
+                flower.style.filter = 'brightness(1.3) drop-shadow(0 0 15px gold)';
+                flower.style.animation = 'float 4s ease-in-out infinite';
+            }
+            flower.style.left = x + 'px';
+            flower.style.top = y + 'px';
+            
+            // Create petals
+            const petals = document.createElement('div');
+            petals.className = 'petals';
+            
+            // Create 8 petals in a circle
+            for (let i = 0; i < 8; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'flower-petal';
+                petal.style.transform = `rotate(${i * 45}deg)`;
+                if (isSpecial) {
+                    petal.style.background = 'linear-gradient(135deg, #ffd1dc, #ff9aa2)';
+                }
+                petals.appendChild(petal);
+            }
+            
+            // Create flower center
+            const center = document.createElement('div');
+            center.className = 'center';
+            if (isSpecial) {
+                center.style.background = 'linear-gradient(135deg, #ffeb3b, #ff9800)';
+            }
+            
+            // Create stem
+            const stem = document.createElement('div');
+            stem.className = 'stem';
+            
+            // Create leaves
+            const leaf1 = document.createElement('div');
+            leaf1.className = 'leaf left';
+            
+            const leaf2 = document.createElement('div');
+            leaf2.className = 'leaf right';
+            
+            // Assemble the flower
+            flower.appendChild(petals);
+            flower.appendChild(center);
+            flower.appendChild(stem);
+            flower.appendChild(leaf1);
+            flower.appendChild(leaf2);
+            
+            // Add click event to show cute message
+            flower.addEventListener('click', function(e) {
+                const messages = isSpecial ? [
+                    "Ich liebe dich mehr als alles andere! 💖",
+                    "Du bist mein Ein und Alles! 🌟",
+                    "Bitte gib mir eine zweite Chance! 🌈",
+                    "Ich werde alles tun, um es wieder gut zu machen! ✨"
+                ] : [
+                    "Du bist wunderbar! 💖",
+                    "Ich vermisse dich! 🌸",
+                    "Es tut mir leid! 💕",
+                    "Du bedeutest mir so viel! ✨",
+                    "Bitte vergib mir! 🌼",
+                    "Ich liebe dein Lächeln! 😊",
+                    "Du machst mich glücklich! 🌈",
+                    "Ich denke an dich! 💫"
+                ];
+                showCuteMessage(this, messages[Math.floor(Math.random() * messages.length)]);
+                
+                // Make flower glow
+                this.style.filter = 'brightness(1.3) drop-shadow(0 0 10px pink)';
+                setTimeout(() => {
+                    this.style.filter = isSpecial ? 'brightness(1.3) drop-shadow(0 0 15px gold)' : 'brightness(1)';
+                }, 1000);
+            });
+            
+            garden.appendChild(flower);
+            return flower;
+        }
+
+        // Show cute message bubble
+        function showCuteMessage(flower, message) {
+            // Remove any existing message
+            const existingMessage = document.querySelector('.message-bubble');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            const messageBubble = document.createElement('div');
+            messageBubble.className = 'message-bubble';
+            messageBubble.textContent = message;
+            messageBubble.style.background = 'rgba(255, 255, 255, 0.95)';
+            messageBubble.style.border = '2px solid #ff9aa2';
+            messageBubble.style.color = '#ff6b6b';
+            messageBubble.style.fontWeight = '600';
+            messageBubble.style.fontSize = '1rem';
+            messageBubble.style.padding = '12px 18px';
+            messageBubble.style.borderRadius = '25px';
+            messageBubble.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            
+            const flowerRect = flower.getBoundingClientRect();
+            const garden = flower.closest('.garden-container');
+            const gardenRect = garden.getBoundingClientRect();
+            
+            messageBubble.style.left = (flowerRect.left - gardenRect.left + flowerRect.width/2) + 'px';
+            messageBubble.style.top = (flowerRect.top - gardenRect.top - 70) + 'px';
+            
+            garden.appendChild(messageBubble);
+            
+            // Show message
+            setTimeout(() => {
+                messageBubble.style.opacity = '1';
+            }, 10);
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageBubble.style.opacity = '0';
+                setTimeout(() => {
+                    if (messageBubble.parentNode) {
+                        messageBubble.parentNode.removeChild(messageBubble);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Add flowers to the gardens on page 3
+        function addFlowersToGardens() {
+            const gardens = document.querySelectorAll('#garden-de, #garden-en');
+            
+            gardens.forEach(garden => {
+                // Clear existing flowers
+                garden.innerHTML = '';
+                
+                // Add 5 flowers randomly positioned
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const x = Math.random() * (garden.offsetWidth - 60) + 30;
+                        const y = Math.random() * (garden.offsetHeight - 100) + 30;
+                        createCuteFlower(x, y, garden);
+                    }, i * 300);
+                }
+            });
+        }
+
+        // Add flowers to page 1 gardens
+        function addFlowersToPage1() {
+            const gardens = document.querySelectorAll('#intro-garden-de, #intro-garden-en');
+            
+            gardens.forEach(garden => {
+                // Add 3 flowers randomly positioned
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const x = Math.random() * (garden.offsetWidth - 60) + 30;
+                        const y = Math.random() * (garden.offsetHeight - 100) + 30;
+                        createCuteFlower(x, y, garden);
+                    }, i * 500);
+                }
+            });
+        }
+
+        // Page Navigation Function
+        function navigateToPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+            
+            // If going to page 3, add flowers to gardens
+            if (pageId === 'page-3') {
+                setTimeout(addFlowersToGardens, 100);
+            }
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingElements();
+            addFlowersToPage1();
+            addFlowersToGardens();
+            
+            // Set up flower counters
+            let flowerCount = 5;
+            document.querySelectorAll('#flower-count-de, #flower-count-en').forEach(counter => {
+                counter.textContent = flowerCount;
+            });
+            
+            // Navigation Event Listeners
+            document.getElementById('next-to-page2').addEventListener('click', function() {
+                navigateToPage('page-2');
+            });
+            
+            document.getElementById('next-to-page2-en').addEventListener('click', function() {
+                navigateToPage('page-2');
+            });
+            
+            document.querySelectorAll('.next-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetPage = this.getAttribute('data-target');
+                    navigateToPage(targetPage);
+                });
+            });
+            
+            document.querySelectorAll('.prev-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetPage = this.getAttribute('data-target');
+                    navigateToPage(targetPage);
+                });
+            });
+            
+            // Add flower button functionality
+            document.getElementById('add-flower-de').addEventListener('click', function() {
+                const garden = document.getElementById('garden-de');
+                const x = Math.random() * (garden.offsetWidth - 60) + 30;
+                const y = Math.random() * (garden.offsetHeight - 100) + 30;
+                createCuteFlower(x, y, garden);
+                flowerCount++;
+                document.querySelectorAll('#flower-count-de, #flower-count-en').forEach(counter => {
+                    counter.textContent = flowerCount;
+                });
+            });
+            
+            document.getElementById('add-flower-en').addEventListener('click', function() {
+                const garden = document.getElementById('garden-en');
+                const x = Math.random() * (garden.offsetWidth - 60) + 30;
+                const y = Math.random() * (garden.offsetHeight - 100) + 30;
+                createCuteFlower(x, y, garden);
+                flowerCount++;
+                document.querySelectorAll('#flower-count-de, #flower-count-en').forEach(counter => {
+                    counter.textContent = flowerCount;
+                });
+            });
+            
+            // Special message button functionality
+            document.getElementById('special-message-de').addEventListener('click', function() {
+                const garden = document.getElementById('garden-de');
+                const x = garden.offsetWidth / 2;
+                const y = garden.offsetHeight / 2;
+                const specialFlower = createCuteFlower(x, y, garden, true);
+                showCuteMessage(specialFlower, "Ich liebe dich und werde alles tun, um es wieder gut zu machen! 💖");
+            });
+            
+            document.getElementById('special-message-en').addEventListener('click', function() {
+                const garden = document.getElementById('garden-en');
+                const x = garden.offsetWidth / 2;
+                const y = garden.offsetHeight / 2;
+                const specialFlower = createCuteFlower(x, y, garden, true);
+                showCuteMessage(specialFlower, "I love you and will do anything to make things right! 💖");
+            });
+
+            // Language Toggle
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    const container = this.closest('.container');
+                    
+                    // Update active button
+                    container.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show/hide language sections
+                    container.querySelectorAll('.language-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    if (lang === 'de') {
+                        container.querySelectorAll('[id$="-intro"], [id$="-memories"], [id$="-apology"]').forEach(el => {
+                            if (el.id.includes('de-')) {
+                                el.classList.add('active');
+                            }
+                        });
+                    } else {
+                        container.querySelectorAll('[id$="-intro"], [id$="-memories"], [id$="-apology"]').forEach(el => {
+                            if (el.id.includes('en-')) {
+                                el.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+
+        // YouTube Player API (simplified version)
+        let player;
+        let isPlaying = false;
+
+        // Load YouTube API
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        // Initialize YouTube Player
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtube-player', {
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            console.log('YouTube player ready');
+            // Set initial volume
+            event.target.setVolume(50);
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data == YT.PlayerState.PLAYING) {
+                isPlaying = true;
+            } else if (event.data == YT.PlayerState.PAUSED) {
+                isPlaying = false;
+            } else if (event.data == YT.PlayerState.ENDED) {
+                isPlaying = false;
+            }
+        }
+
+        // Music Control Functions
+        document.getElementById('play-btn').addEventListener('click', function() {
+            if (player && player.playVideo) {
+                player.playVideo();
+                isPlaying = true;
+            }
+        });
+
+        document.getElementById('pause-btn').addEventListener('click', function() {
+            if (player && player.pauseVideo) {
+                player.pauseVideo();
+                isPlaying = false;
+            }
+        });
+
+        document.getElementById('volume-slider').addEventListener('input', function() {
+            if (player && player.setVolume) {
+                player.setVolume(this.value);
+            }
+        });
+    </script>
+</body>
+</html>
